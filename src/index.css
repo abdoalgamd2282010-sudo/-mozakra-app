@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  overscroll-behavior: none;
+}
+
+:root {
+  --color-bg: 14 11 26;
+  --color-primary: 247 183 84;
+  --color-secondary: 96 214 189;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+body {
+  font-family: 'Tajawal', system-ui, sans-serif;
+  background-color: rgb(var(--color-bg));
+  color: #f4eefb;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+}
+
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; }
+
+/* ورقة بيضاء للتحميل والطباعة */
+.paper {
+  background: #fffdf7;
+  color: #191330;
+  border-radius: 20px;
+  border: 1px solid rgba(25, 19, 48, 0.08);
+}
+.paper * { color: #191330; }
+.paper .paper-muted { color: #6b6187; }
+
+/* سبورة الشرح */
+.board {
+  background: radial-gradient(120% 120% at 20% 0%, #123328 0%, #0b1f19 60%, #07120f 100%);
+  color: #e9fff5;
+  border-radius: 22px;
+  border: 1px solid rgba(96, 214, 189, 0.22);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.5);
+}
+.chalk {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-shadow: 0 0 12px rgba(233, 255, 245, 0.18);
+}
+
+/* خطوط خفيفة */
+.hairline { border-color: rgba(244, 238, 251, 0.1); }
+
+.glow {
+  box-shadow: 0 18px 44px -22px rgba(247, 183, 84, 0.55);
+}
+
+.rise {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+input, textarea, select, button { font-family: inherit; }
+textarea { line-height: 1.9; }
